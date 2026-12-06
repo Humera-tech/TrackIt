@@ -1,1 +1,9 @@
 __pycache__/
+.venv/
+*.db
+.streamlit/secrets.toml
+data/
+.pytest_cache/
+models/
+.env
+*.db-journal
