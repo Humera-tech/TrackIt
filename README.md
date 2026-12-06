@@ -4,7 +4,6 @@ TrackiT is a Streamlit web app that helps people train at home with good form. I
 
 - [Overview](#overview)
 - [Features](#features)
-- [Screenshots](#screenshots)
 - [Tech stack](#tech-stack)
 - [Project structure](#project-structure)
 - [Setup](#setup)
@@ -42,51 +41,6 @@ Training alone, it's hard to know whether a push-up went low enough, whether you
 
 Switching between Free and Premium is a **demo with no payment** (Account → Plan).
 
-## Screenshots
-
-Taken with the demo account (`TRACKIT_DEMO_USER=1`) in headless Chromium at 1440px wide. Click an image to see it full size.
-
-### Light theme
-
-| Home | Exercise tracker | Virtual Coach |
-|---|---|---|
-| ![Home](docs/screenshots/home.png) | ![Exercise tracker](docs/screenshots/exercise.png) | ![Virtual Coach](docs/screenshots/coach.png) |
-
-| Posture Fixer | Dashboard | Coach chat |
-|---|---|---|
-| ![Posture Fixer](docs/screenshots/posture.png) | ![Dashboard](docs/screenshots/dashboard.png) | ![Coach chat](docs/screenshots/chat.png) |
-
-| Virtual Meetings | Blogs | Account |
-|---|---|---|
-| ![Virtual Meetings](docs/screenshots/meetings.png) | ![Blogs](docs/screenshots/blogs.png) | ![Account](docs/screenshots/account.png) |
-
-### Dark theme
-
-TrackiT follows your system's light or dark setting.
-
-<details>
-<summary>Show the dark-theme screenshots</summary>
-
-| Home | Exercise tracker | Virtual Coach |
-|---|---|---|
-| ![Home](docs/screenshots/home-dark.png) | ![Exercise tracker](docs/screenshots/exercise-dark.png) | ![Virtual Coach](docs/screenshots/coach-dark.png) |
-
-| Posture Fixer | Dashboard | Coach chat |
-|---|---|---|
-| ![Posture Fixer](docs/screenshots/posture-dark.png) | ![Dashboard](docs/screenshots/dashboard-dark.png) | ![Coach chat](docs/screenshots/chat-dark.png) |
-
-| Virtual Meetings | Blogs | Account |
-|---|---|---|
-| ![Virtual Meetings](docs/screenshots/meetings-dark.png) | ![Blogs](docs/screenshots/blogs-dark.png) | ![Account](docs/screenshots/account-dark.png) |
-
-</details>
-
-### On a phone (390px)
-
-| Home | Dashboard |
-|---|---|
-| <img src="docs/screenshots/home-mobile.png" alt="Home on a phone" width="260"> | <img src="docs/screenshots/dashboard-mobile.png" alt="Dashboard on a phone" width="260"> |
-
 ## Tech stack
 
 | Area | Technology |
@@ -122,7 +76,7 @@ backend/                # no Streamlit imports anywhere in here
 │   ├── pose/                # geometry, landmarks, exercise analysers, posture analyser, model download
 │   └── chat/                # LLM providers, coach prompt, chat service
 scripts/download_models.py   # downloads the pose model into models/
-docs/                   # DEPLOYMENT.md, PROJECT_SUMMARY.md, screenshots/
+docs/                   # DEPLOYMENT.md, PROJECT_SUMMARY.md
 tests/                  # pytest suite for the data layer
 static/styles.css       # the few styles the theme can't do (loaded once by app.py)
 static/images/          # images used by the app (_unused/ keeps old assets)
