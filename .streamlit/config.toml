@@ -1,0 +1,82 @@
+# TrackiT theme and server settings (Streamlit 1.68).
+#
+# Shared look (fonts, radius, sizes) lives in [theme]. Colours live in [theme.light] and
+# [theme.dark]; Streamlit follows the visitor's system setting and offers a light/dark
+# switch in the app menu (Settings). Unset values in a section inherit from [theme].
+#
+# Brand: teal #0c9c95. Light mode uses one shade darker (#087f7a) as primaryColor because
+# white button text on #0c9c95 is only 3.4:1; #087f7a gives 4.9:1 (WCAG AA).
+# Warm accent: coral (#ff7a59 for call-to-action buttons, see static/styles.css;
+# orangeColor for badges and highlights).
+
+[theme]
+# Body: Inter (very readable at small sizes). Headings: Outfit (geometric, friendly, sporty).
+# Both load from Google Fonts in the visitor's browser; sans-serif is the fallback.
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "Outfit:https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap, sans-serif"
+baseFontSize = 16
+headingFontSizes = ["2.5rem", "1.75rem", "1.375rem", "1.125rem", "1rem", "0.875rem"]
+headingFontWeights = [800, 700, 600, 600, 600, 600]
+# Big, bold numbers for stats (st.metric / stat_card).
+metricValueFontSize = "2.25rem"
+metricValueFontWeight = 700
+baseRadius = "0.75rem"
+buttonRadius = "full"
+showWidgetBorder = true
+showSidebarBorder = true
+# One fixed colour per exercise, in catalog order (push-ups, forward lunges, reverse lunges,
+# full plank, elbow plank). Keep in sync with frontend/charts.py EXERCISE_COLOURS.
+chartCategoricalColors = ["#0c9c95", "#ff7a59", "#8b5cf6", "#e0a100", "#3b82f6"]
+
+[theme.light]
+primaryColor = "#087f7a"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f6f6"
+textColor = "#1c2b2d"
+borderColor = "#d9e4e4"
+linkColor = "#087f7a"
+codeBackgroundColor = "#f1f6f6"
+dataframeHeaderBackgroundColor = "#f1f6f6"
+# Status colours (Streamlit derives badge/alert backgrounds and text from these).
+greenColor = "#15803d"
+redColor = "#b91c1c"
+yellowColor = "#a16207"
+orangeColor = "#e4572e"
+blueColor = "#1d4ed8"
+violetColor = "#6d28d9"
+grayColor = "#5f6b6d"
+
+[theme.light.sidebar]
+backgroundColor = "#f4f8f8"
+secondaryBackgroundColor = "#e8f0f0"
+
+[theme.dark]
+primaryColor = "#087f7a"
+backgroundColor = "#0e1517"
+secondaryBackgroundColor = "#162124"
+textColor = "#e6eeee"
+borderColor = "#26363a"
+linkColor = "#2cc5bc"
+codeBackgroundColor = "#162124"
+dataframeHeaderBackgroundColor = "#162124"
+greenColor = "#4ade80"
+redColor = "#f87171"
+yellowColor = "#facc15"
+orangeColor = "#ff8a6b"
+blueColor = "#60a5fa"
+violetColor = "#a78bfa"
+grayColor = "#9fb0b2"
+
+[theme.dark.sidebar]
+backgroundColor = "#111a1c"
+secondaryBackgroundColor = "#1a272a"
+
+[server]
+runOnSave = true
+maxUploadSize = 50
+enableXsrfProtection = true
+
+[client]
+showErrorDetails = "full"
+# Hide developer-only toolbar items (e.g. "Deploy") from visitors.
+toolbarMode = "minimal"
