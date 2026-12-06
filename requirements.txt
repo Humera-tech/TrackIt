@@ -1,0 +1,28 @@
+# Minimum versions (>=). For the exact versions tested, see requirements-lock.txt.
+
+# ---- core: needed to run the app ------------------------------------------------
+streamlit>=1.51               # streamlit-webrtc needs 1.51+; the cookie component needs components.v2
+pandas>=2.2
+sqlalchemy>=2.0
+bcrypt>=4.2
+plotly>=5.24                  # Dashboard charts (falls back to Streamlit charts if missing)
+tzdata>=2024.1                # timezone database for zoneinfo (needed on Windows)
+numpy>=1.26
+
+# ---- optional: camera features (Virtual Coach, Posture Fixer) ----------------------
+# Without these the pages show an "install these packages" note; the rest of the app works.
+# mediapipe depends on opencv-contrib-python; don't also install opencv-python (both provide cv2).
+opencv-contrib-python>=4.10
+mediapipe>=1.3                # pose detection (Tasks API: PoseLandmarker)
+streamlit-webrtc>=0.79        # live camera in the browser (brings in aiortc)
+av>=15.1                      # video frames for streamlit-webrtc
+
+# ---- optional: coach chat (Chatbot page) -------------------------------------------
+# Install only the SDK of the provider set in secrets [chat] provider.
+google-genai>=1.20            # Gemini (the default provider)
+# openai>=1.66                # provider = "openai"
+# anthropic>=0.40             # provider = "anthropic"
+
+# ---- optional: Postgres instead of SQLite (e.g. Neon or Supabase) ------------------
+# Uncomment when [database] url / TRACKIT_DB_URL points at Postgres (see docs/DEPLOYMENT.md).
+# psycopg[binary]>=3.2
