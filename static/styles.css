@@ -1,0 +1,80 @@
+/*
+ * TrackiT: only what the theme (.streamlit/config.toml) can't do.
+ * Loaded once by app.py with st.html(). Elements are targeted through the
+ * "st-key-<key>" class Streamlit adds to keyed containers, so nothing here
+ * depends on Streamlit's internal class names.
+ * Colours that must work in light AND dark mode use semi-transparent values.
+ */
+
+/* ---- Call-to-action links (ui.cta_link, container key "cta_*") -------------
+   The warm accent: coral background with near-black text (6.7:1, WCAG AA). */
+[class*="st-key-cta_"] a {
+  background: #ff7a59;
+  border-radius: 999px;
+  padding: 0.55rem 1.25rem;
+  font-weight: 600;
+}
+[class*="st-key-cta_"] a,
+[class*="st-key-cta_"] a * {
+  color: #1b1b1b !important;
+}
+[class*="st-key-cta_"] a:hover {
+  background: #ff9478;
+}
+[class*="st-key-cta_"] a:focus-visible,
+[class*="st-key-ghost_"] a:focus-visible {
+  outline: 3px solid #ff7a59;
+  outline-offset: 2px;
+}
+
+/* ---- Secondary links (ui.secondary_link, container key "ghost_*") --------- */
+[class*="st-key-ghost_"] a {
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  border-radius: 999px;
+  padding: 0.5rem 1.2rem;
+  font-weight: 600;
+}
+
+/* ---- Home hero (container key "hero") ------------------------------------- */
+.st-key-hero {
+  padding: 2rem 1.5rem;
+  border-radius: 1.25rem;
+  /* a soft brand-teal wash that reads on both light and dark backgrounds */
+  background: linear-gradient(135deg, rgba(12, 156, 149, 0.16), rgba(255, 122, 89, 0.10));
+}
+.st-key-hero h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+  line-height: 1.08;
+}
+
+/* ---- Big workout timer (container key "big_timer_*") ---------------------- */
+[class*="st-key-big_timer"] [data-testid="stMetricValue"] {
+  font-size: clamp(2.75rem, 6vw, 4rem);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Live coach numbers don't jump while they change ---------------------- */
+[class*="st-key-coach_stats"] [data-testid="stMetricValue"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Danger zone on Account (container key "danger_zone") ---------------- */
+.st-key-danger_zone {
+  border: 1px solid rgba(220, 38, 38, 0.65) !important;
+  background: rgba(220, 38, 38, 0.05);
+}
+
+/* ---- Blogs: every video thumbnail the same 16:9 shape (crops YouTube's black bars) */
+[class*="st-key-blog_card"] img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+/* ---- Dashboard filters (expander key "dash_filters"): a plain one-row bar on wide
+   screens; on phones the "Filters" header stays so the bar can be collapsed. */
+@media (min-width: 900px) {
+  .st-key-dash_filters summary {
+    display: none;
+  }
+}
